@@ -10,8 +10,9 @@ import { heroContent as defaultHero, aboutContent } from "@/data";
 
 export function Hero() {
   const controls = useAnimation();
-  const [hero, setHero] = useState(defaultHero);
+  const [hero, setHero] = useState({ ...defaultHero, imagePath: null as string | null });
   const [cvPath, setCvPath] = useState("/cv.pdf");
+  const [imageReady, setImageReady] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -24,10 +25,19 @@ export function Hero() {
         const heroData = await heroRes.json();
         const aboutData = await aboutRes.json();
 
-        if (heroData && !heroData.error) setHero(heroData);
+        if (heroData && !heroData.error) {
+          setHero(heroData);
+        } else {
+          // Fall back to default image only if API explicitly fails
+          setHero((prev) => ({ ...prev, imagePath: defaultHero.imagePath }));
+        }
         if (aboutData && aboutData.cvPath) setCvPath(aboutData.cvPath);
       } catch (error) {
         console.error("Failed to fetch hero data", error);
+        // Fall back to default image on network error
+        setHero((prev) => ({ ...prev, imagePath: defaultHero.imagePath }));
+      } finally {
+        setImageReady(true);
       }
     };
 
@@ -156,14 +166,16 @@ export function Hero() {
           ></motion.div>
 
           <div className="relative h-[400px] w-[300px] md:h-[450px] md:w-[350px] rounded-2xl overflow-hidden z-10">
-            <Image
-              src={hero.imagePath || "/hero image.webp"}
-              alt="Developer Portrait"
-              fill
-              priority
-              className="object-cover object-center"
-              sizes="(max-width: 768px) 300px, 350px"
-            />
+            {imageReady && hero.imagePath && (
+              <Image
+                src={hero.imagePath}
+                alt="Developer Portrait"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 768px) 300px, 350px"
+              />
+            )}
           </div>
         </motion.div>
       </div>

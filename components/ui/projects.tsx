@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { projectsContent } from "@/data";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -142,11 +143,10 @@ export function Projects() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
-              className={`inline-block px-3 py-1.5 rounded-lg text-sm cursor-pointer transition-all duration-300 ${
-                filter === "all"
-                  ? "bg-gradient-to-r from-accentColors-primary to-accentColors-secondary text-white border border-accentColors-primary shadow-md shadow-accentColors-primary/20"
-                  : "bg-zinc-800/80 text-zinc-400 border border-zinc-700/50 hover:text-accentColors-primary"
-              }`}
+              className={`inline-block px-3 py-1.5 rounded-lg text-sm cursor-pointer transition-all duration-300 ${filter === "all"
+                ? "bg-gradient-to-r from-accentColors-primary to-accentColors-secondary text-white border border-accentColors-primary shadow-md shadow-accentColors-primary/20"
+                : "bg-zinc-800/80 text-zinc-400 border border-zinc-700/50 hover:text-accentColors-primary"
+                }`}
               onClick={() => setFilter("all")}
             >
               {projectsContent.filterLabels.all}
@@ -154,11 +154,10 @@ export function Projects() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
-              className={`inline-block px-3 py-1.5 rounded-lg text-sm cursor-pointer transition-all duration-300 ${
-                filter === "featured"
-                  ? "bg-gradient-to-r from-accentColors-primary to-accentColors-secondary text-white border border-accentColors-primary shadow-md shadow-accentColors-primary/20"
-                  : "bg-zinc-800/80 text-zinc-400 border border-zinc-700/50 hover:text-accentColors-primary"
-              }`}
+              className={`inline-block px-3 py-1.5 rounded-lg text-sm cursor-pointer transition-all duration-300 ${filter === "featured"
+                ? "bg-gradient-to-r from-accentColors-primary to-accentColors-secondary text-white border border-accentColors-primary shadow-md shadow-accentColors-primary/20"
+                : "bg-zinc-800/80 text-zinc-400 border border-zinc-700/50 hover:text-accentColors-primary"
+                }`}
               onClick={() => setFilter("featured")}
             >
               {projectsContent.filterLabels.featured}
@@ -224,16 +223,14 @@ export function Projects() {
                         ))}
                       </div>
                       <div className="flex gap-3 mt-auto pt-4">
-                        {/* Primary button: View Project */}
-                        <button
-                          onClick={() =>
-                            window.open(project.link || "#", "_blank")
-                          }
+                        {/* Primary button: View Project Detail Page */}
+                        <Link
+                          href={`/projects/${project.id}`}
                           className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-accentColors-primary to-accentColors-secondary text-white font-medium rounded-lg shadow-md hover:scale-105 transition-transform duration-300"
                         >
                           <ExternalLink className="w-4 h-4" />
                           View Project
-                        </button>
+                        </Link>
 
                         {/* Secondary button: GitHub */}
                         <button
