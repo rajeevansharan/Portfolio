@@ -76,5 +76,19 @@
     "githubLink": "https://github.com/rajeevansharan/Feraix",
     "featured": true,
     "id": "1780085893136"
+  },
+  {
+    "title": "ThaaiNilam Digital",
+    "description": "The \"Thai Nilam\" platform provides a sophisticated interface for readers to browse, unlock, and read digital magazine issues. It features a complete frontend ecosystem including a public-facing magazine site and a robust administrative backend.",
+    "image": "/uploads/images/Screenshot2026-06-13111005-1781329215161.png",
+    "technologies": [
+      "Next js",
+      "Node js",
+      "Framer motion"
+    ],
+    "liveLink": "https://thai-nilam.vercel.app/",
+    "githubLink": "https://github.com/rajeevansharan/thai-nilam",
+    "featured": false,
+    "id": "1781329218226"
   }
 ]

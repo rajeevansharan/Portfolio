@@ -208,7 +208,7 @@ export const websiteInfo: WebsiteInfo = {
 };
 
 // Hero section content
-export const heroContent: HeroContent = { 
+export const heroContent: HeroContent = {
   subtitle: "Welcome to My Portfolio",
   title: {
     firstName: "Rajeevan",
@@ -223,11 +223,11 @@ export const heroContent: HeroContent = {
 
 // Navigation items for sidebar - using icon names as strings
 export const navItems: NavItem[] = [
-  { name: "Home", href: "#home", icon: "IconHome" },
-  { name: "Projects", href: "#projects", icon: "IconBriefcase" },
-  { name: "Skills", href: "#skills", icon: "IconCode" },
-  { name: "About", href: "#about", icon: "IconUser" },
-  { name: "Contact", href: "#contact", icon: "IconMessage" }, 
+  { name: "Home", href: "/#home", icon: "IconHome" },
+  { name: "Projects", href: "/#projects", icon: "IconBriefcase" },
+  { name: "Skills", href: "/#skills", icon: "IconCode" },
+  { name: "About", href: "/#about", icon: "IconUser" },
+  { name: "Contact", href: "/#contact", icon: "IconMessage" },
 ];
 
 // Social media links - customize your social media URLs here
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     title: "Learning Management System",
     des: "Developed a Learning Management System (LMS) for the Mahapola Port & Maritime Academy to replace its manual system. Built the Administrator and Student Dashboards with features for course management, lecturer/student assignment, and attendance tracking. ",
     img: "/Project2.png",
-    iconLists: ["next", "tail", "ts", "boot", ],
+    iconLists: ["next", "tail", "ts", "boot",],
     featured: true
     , githublink: ""
   },
@@ -275,7 +275,7 @@ export const projects: Project[] = [
     title: "Personal Contact Book",
     des: "A simple yet comprehensive web application built with Spring Boot for managing personal contacts. Demonstrates Spring Boot concepts including MVC architecture, JPA data persistence, Thymeleaf templating, RESTful endpoints, Dockerized deployment, pagination and responsive web design.",
     img: "/Project3.png",
-    iconLists: ["boot" , "html" ,  "bootstrap" , "postgresql"], 
+    iconLists: ["boot", "html", "bootstrap", "postgresql"],
     featured: false
     , githublink: "https://github.com/rajeevansharan/PersonalContactBook"
   },
@@ -284,7 +284,7 @@ export const projects: Project[] = [
     title: "Restaurant Management System",
     des: "Developing a comprehensive restaurant management system to digitize core restaurant operations including menu management, order processing, and user authentication.",
     img: "/Project4.png",
-    iconLists: ["boot", "MySql", ],
+    iconLists: ["boot", "MySql",],
     featured: false
     , githublink: "https://github.com/rajeevansharan/SimpleRestaurantManagementSystem"
   },
@@ -332,8 +332,8 @@ export const contactContent: ContactContent = {
 
 // List of skills for the skills section
 export const skills = [
-  "Java", "Next.js", "TypeScript", "JavaScript", 
-  "HTML/CSS", "Tailwind CSS", "Node.js", "Daisy UI", 
+  "Java", "Next.js", "TypeScript", "JavaScript",
+  "HTML/CSS", "Tailwind CSS", "Node.js", "Daisy UI",
   "React", "UI/UX Design", "Figma"
 ];
 
@@ -465,8 +465,8 @@ export const footerContent: FooterContent = {
   servicesColumn: {
     title: "Services",
     services: [
-      "Web Development", 
-      "UI/UX Design", 
+      "Web Development",
+      "UI/UX Design",
       "API Development",
       "Tech Consultation",
       "Digital Marketing"
