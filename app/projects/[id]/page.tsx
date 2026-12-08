@@ -64,7 +64,7 @@ const ProjectDetail = () => {
             <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center text-white p-4">
                 <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
                 <p className="text-zinc-400 mb-8 text-center max-w-md">
-                    The project you are looking for doesn't exist or has been removed.
+                    The project you are looking for doesn&apos;t exist or has been removed.
                 </p>
                 <Link
                     href="/#projects"
