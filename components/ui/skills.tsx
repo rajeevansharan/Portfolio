@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   IconCode,
@@ -145,9 +146,12 @@ export function Skills() {
                           {/* Skill Icon - Local SVG */}
                           <div className="p-3 bg-accentColors-primary/10 rounded-lg group-hover/skill:bg-[var(--skill-color)]/10 transition-colors duration-300">
                             {skill.svg ? (
-                              <img
+                              <Image
                                 src={skill.svg}
                                 alt={skill.name}
+                                width={48}
+                                height={48}
+                                unoptimized
                                 className="w-12 h-12 transition-all duration-300 grayscale brightness-150 contrast-125 group-hover/skill:grayscale-0 group-hover/skill:brightness-100 group-hover/skill:contrast-100 group-hover/skill:scale-110"
                                 aria-hidden="true"
                               />
